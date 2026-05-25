@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap');
+
+:root {
+  /* Сочная детская палитра */
+  --bg-animation-1: #ff9a9e;
+  --bg-animation-2: #fecfef;
+  --bg-animation-3: #a1c4fd;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-dark: #2c3e50;
+  
+  /* Яркие мармеладные цвета для блоков */
+  --purple-magic: #8c7ae6;
+  --coral-vowel: #ff4757;       /* Гласные — сочный красный */
+  --blue-consonant: #1e90ff;   /* Согласные — ярко-синий */
+  --cyan-number: #00d2d3;       /* Числа — неоновый бирюзовый */
+  --orange-quest: #ffa502;      /* Квест — апельсиновый */
+  --green-learn: #2ed573;       /* Изучение — яблочный зеленый */
+  --gray-sign: #a4b0be;
+  
+  /* 3D Эффекты для кнопок */
+  --tile-shadow: 0 8px 0 #dfe4ea;
+  --tile-shadow-active: 0 2px 0 #dfe4ea;
+}
+
+/* 🧱 ПОЛНЫЙ СБРОС И ЗАЩИТА ЭКРАНА */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden; /* Никаких прокруток */
+  background: linear-gradient(45deg, var(--bg-animation-1), var(--bg-animation-2), var(--bg-animation-3));
+  background-size: 300% 300%;
+  animation: rainbowBackground 15s ease infinite;
+}
+
+/* 🌈 АНИМАЦИЯ ЖИВОГО РАДУЖНОГО ФОНА */
+@keyframes rainbowBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* Специальный яркий стиль для кнопки получения задания */
+.quest-active-btn {
+  background: var(--orange-quest) !important;
+  box-shadow: 0 6px 0 #d98100, 0 10px 20px rgba(255, 165, 2, 0.4) !important;
+  animation: pulseQuestBtn 1.2s infinite alternate;
+}
+
+@keyframes pulseQuestBtn {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.02); }
+}
+
+/* 🖥️ ГЛАВНЫЙ КОНТЕЙНЕР */
+.fullscreen-app-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  float: left;
+  align-items: center;
+  padding: 15px;
+}
+
+.center-app-container {
+  width: 100%;
+  max-width: 1050px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+/* 👑 МУЛЬТЯШНАЯ ШАПКА */
+.premium-header-card {
+  background: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.07), inset 0 -4px 0 #f1f2f6;
+}
+
+.bento-logo-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bento-logo-zone h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--purple-magic);
+  text-shadow: 1px 1px 0px #fff, 2px 2px 0px rgba(140, 122, 230, 0.2);
+}
+
+.star-icon {
+  font-size: 1.6rem;
+  animation: starPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); rotate: 0deg; }
+  50% { transform: scale(1.2); rotate: 15deg; }
+}
+
+/* ПЕРЕКЛЮЧАТЕЛИ РЕЖИМОВ */
+.mode-toggle-bento {
+  display: flex;
+  background: #f1f2f6;
+  padding: 6px;
+  border-radius: 18px;
+  gap: 6px;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+}
+
+.mode-pill-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 20px;
+  font-family: 'Montserrat';
+  font-weight: 900;
+  font-size: 0.95rem;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #a4b0be;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mode-pill-btn.selected-num {
+  background: var(--cyan-number);
+  color: white;
+  box-shadow: 0 4px 0 #00a8a8, 0 6px 10px rgba(0, 210, 211, 0.3);
+}
+
+.mode-pill-btn.selected-alph {
+  background: var(--coral-vowel);
+  color: white;
+  box-shadow: 0 4px 0 #cf212f, 0 6px 10px rgba(255, 71, 87, 0.3);
+}
+
+/* 📖 ИЗУЧЕНИЕ / 🎮 КВЕСТ */
+.type-selector-bento {
+  display: flex;
+  background: var(--card-bg);
+  padding: 6px;
+  border-radius: 20px;
+  gap: 8px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+}
+
+.type-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  font-family: 'Montserrat';
+  font-weight: 900;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 14px;
+  color: #747d8c;
+  transition: all 0.2s ease;
+}
+
+.type-btn.active-learning {
+  background: var(--green-learn);
+  color: white;
+  box-shadow: 0 5px 0 #22b15b, 0 6px 12px rgba(46, 213, 115, 0.3);
+  transform: translateY(-2px);
+}
+
+.type-btn.active-quest {
+  background: var(--orange-quest);
+  color: white;
+  box-shadow: 0 5px 0 #d98100, 0 6px 12px rgba(255, 165, 2, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 🔢 ТАБЛИЦА УРОВНЕЙ КВЕСТА */
+.game-levels-bento-bar {
+  display: flex;
+  background: var(--card-bg);
+  padding: 6px;
+  border-radius: 16px;
+  gap: 8px;
+  border: 3px solid #ffffff;
+}
+
+.lvl-pill-btn {
+  flex: 1;
+  height: 42px;
+  border: 3px solid #f1f2f6;
+  background: #ffffff;
+  border-radius: 12px;
+  font-family: 'Montserrat';
+  font-weight: 900;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #747d8c;
+  transition: all 0.15s ease;
+}
+
+.lvl-pill-btn:hover {
+  background: #f1f2f6;
+  transform: scale(1.05);
+}
+
+.lvl-pill-btn.active {
+  background: var(--purple-magic);
+  color: white;
+  border-color: var(--purple-magic);
+  box-shadow: 0 4px 0 #6f5ad4, 0 4px 10px rgba(140, 122, 230, 0.4);
+}
+
+/* 🦉 ДОМИК СОВЁНКА (ОБЛАЧКО С ТЕКСТОМ) */
+.owl-hero-bento {
+  background: var(--card-bg);
+  padding: 14px 24px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  position: relative;
+}
+
+.owl-emoji {
+  font-size: 3.2rem;
+  animation: owlWobble 2s infinite ease-in-out;
+  display: inline-block;
+}
+
+@keyframes owlWobble {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.05); }
+}
+
+.speech-bento-bubble {
+  flex: 1;
+}
+
+.speech-bento-bubble p {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.badge-level-name {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  background: var(--purple-magic);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 900;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ◀️ СТРАНИЦЫ ДЛЯ МАЛЫШЕЙ ▶️ */
+.pagination-bento-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 8px 24px;
+  border-radius: 18px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  border: 3px solid #ffffff;
+}
+
+.pagination-bento-row button {
+  background: #ffffff;
+  border: 2px solid #f1f2f6;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px 14px;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #f1f2f6;
+  transition: all 0.1s;
+}
+
+.pagination-bento-row button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.pagination-bento-row button:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+/* 🧩 ВОЛШЕБНАЯ СЕТКА КАРТОЧЕК */
+.giant-bento-grid {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 32px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.05), inset 0 4px 20px rgba(255,255,255,0.5);
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Колонки */
+.num-learning-layout { grid-template-columns: repeat(5, 1fr); }
+.alph-learning-layout { grid-template-columns: repeat(8, 1fr); }
+
+.grid-2x2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3x3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4x4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5x5 { grid-template-columns: repeat(5, 1fr); }
+.grid-6x6 { grid-template-columns: repeat(6, 1fr); }
+
+/* 🛍️ ОБЪЕМНЫЕ 3D КАРТОЧКИ (СТИЛЬ ПОП-ИТ) */
+.wb-style-tile {
+  background: var(--wb-bg);
+  border-radius: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 3px solid #ffffff;
+}
+
+/* Внутренний блик для глянца */
+.wb-style-tile::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  right: 8px;
+  height: 25%;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px 12px 4px 4px;
+  pointer-events: none;
+}
+
+.wb-tile-content-text {
+  font-size: calc(1.6rem + 1.5vh);
+  font-weight: 900;
+  color: #2c3e50;
+  /* Мультяшная белая обводка букв */
+  text-shadow: 2px 2px 0px #fff, -2px -2px 0px #fff, 2px -2px 0px #fff, -2px 2px 0px #fff;
+}
+
+/* Кастомные 3D подложки по категориям */
+.wb-tile-number { 
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  box-shadow: 0 8px 0 var(--cyan-number), 0 12px 20px rgba(0, 210, 211, 0.2); 
+}
+.wb-tile-vowel { 
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  box-shadow: 0 8px 0 var(--coral-vowel), 0 12px 20px rgba(255, 71, 87, 0.2); 
+}
+.wb-tile-consonant { 
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  box-shadow: 0 8px 0 var(--blue-consonant), 0 12px 20px rgba(30, 144, 255, 0.2); 
+}
+.wb-tile-sign { 
+  background: linear-gradient(135deg, #f5f6fa, #dcdde1);
+  box-shadow: 0 8px 0 var(--gray-sign), 0 12px 20px rgba(0,0,0,0.05); 
+}
+
+/* Анимация наведения и клика */
+.clickable-edu-mode { cursor: pointer; }
+.clickable-edu-mode:hover {
+  transform: translateY(-4px);
+}
+.clickable-edu-mode:active {
+  transform: translateY(6px);
+}
+.clickable-edu-mode:active.wb-tile-number { box-shadow: 0 2px 0 var(--cyan-number); }
+.clickable-edu-mode:active.wb-tile-vowel { box-shadow: 0 2px 0 var(--coral-vowel); }
+.clickable-edu-mode:active.wb-tile-consonant { box-shadow: 0 2px 0 var(--blue-consonant); }
+
+.draggable-game-mode { cursor: grab; }
+.draggable-game-mode:active { cursor: grabbing; }
+
+/* КАРТОЧКА СТАЛА НА СВОЕ МЕСТО (ПРАВИЛЬНО!) */
+.tile-correct-place {
+  background: linear-gradient(135deg, #e8f8f5, #d1f2eb) !important;
+  box-shadow: 0 6px 0 var(--mint), 0 10px 15px rgba(0, 184, 148, 0.2) !important;
+  animation: tilePop 0.3s ease;
+}
+.tile-correct-place .wb-tile-content-text {
+  color: var(--mint) !important;
+}
+
+@keyframes tilePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.tile-drag-hover { 
+  background: #fff !important; 
+  border: 4px dashed var(--purple-magic) !important;
+  box-shadow: none !important;
+}
+
+/* Оптимизация шрифтов для плотных сеток */
+.grid-4x4 .wb-tile-content-text, 
+.grid-5x5 .wb-tile-content-text, 
+.grid-6x6 .wb-tile-content-text { 
+  font-size: calc(1.2rem + 0.8vh); 
+}
+.grid-4x4 .wb-style-tile, .grid-5x5 .wb-style-tile, .grid-6x6 .wb-style-tile {
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #dfe4ea;
+}
+.grid-4x4 .wb-style-tile:active, .grid-5x5 .wb-style-tile:active, .grid-6x6 .wb-style-tile:active {
+  box-shadow: 0 1px 0 #dfe4ea;
+}
+
+/* 🎮 КНОПКА ПЕРЕМЕШАТЬ В ФУТЕРЕ */
+.game-footer-actions { 
+  display: flex; 
+  width: 100%; 
+}
+
+.shuffle-action-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background: var(--purple-magic);
+  color: white;
+  font-family: 'Montserrat';
+  font-weight: 900;
+  font-size: 1.1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #6f5ad4, 0 8px 15px rgba(140, 122, 230, 0.3);
+  transition: all 0.1s;
+  border: 2px solid #ffffff;
+}
+
+.shuffle-action-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #6f5ad4;
+}
+
+/* 🏆 ВСПЛЫВАЮЩЕЕ ОКНО НАГРАДЫ */
+.win-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(44, 62, 80, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.win-modal-card {
+  background: white;
+  padding: 35px 40px;
+  border-radius: 32px;
+  text-align: center;
+  border: 6px solid var(--mint);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 85%;
+}
+
+.win-modal-owl { 
+  font-size: 4rem; 
+  margin-bottom: 12px;
+  animation: prizeJump 1s infinite alternate;
+}
+
+@keyframes prizeJump {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.win-modal-card h2 { 
+  margin: 0 0 10px 0; 
+  font-size: 1.8rem; 
+  font-weight: 900; 
+  color: var(--mint);
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.win-modal-card p { 
+  margin: 0 0 25px 0; 
+  font-size: 1.1rem; 
+  font-weight: 800; 
+  color: #7f8c8d; 
+  line-height: 1.4; 
+}
+
+.modal-next-level-btn {
+  background: var(--mint);
+  color: white;
+  border: none;
+  padding: 14px;
+  font-family: 'Montserrat';
+  font-weight: 900;
+  font-size: 1.15rem;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #009475;
+  transition: all 0.1s;
+  width: 100%;
+}
+
+.modal-next-level-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #009475;
+}
+
+.bento-bounce-in { animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
